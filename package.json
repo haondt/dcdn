@@ -18,5 +18,9 @@
     "dependencies": {
         "pacote": "^21.0.0",
         "zod": "^4.0.10"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://gitlab.com/haondt/dcdn.git"
     }
 }

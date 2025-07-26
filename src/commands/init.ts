@@ -9,6 +9,7 @@ import {
     tryReadConfig,
     writeConfig,
 } from './utils';
+import { rm } from 'fs/promises';
 
 export function promptForOutputDir() {
     return prompt('Output directory?', 'static/vendor') ?? 'static/vendor';
@@ -47,15 +48,14 @@ export async function init(args: string[]) {
             '.gitignore',
             `# dcdn defaults
 node_modules
-index.ts
-README.md
-tsconfig.json
 ${outputDir}
 `,
         );
     }
 
-    runBun(['init', '-y']);
+    const hadTsconfig = existsSync('tsconfig.json');
+    runBun(['init', '-y', '-m']);
+    if (!hadTsconfig) await rm('tsconfig.json');
 
     await ensureOutputDirExists(config);
     await writeConfig(config);

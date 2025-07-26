@@ -21,7 +21,8 @@ export async function remove(args: string[]) {
         console.error('Usage: dcdn remove <package>@<version>/<path/to/file>');
         process.exit(1);
     }
-    const { pkg, version, filePath, pkgWithVer } = await parsePackageInputAsync(input);
+    const { pkg, version, filePath, pkgWithVer } =
+        await parsePackageInputAsync(input);
 
     if (!config.npm[pkg] || !config.npm[pkg].includes(filePath)) {
         console.error(`${pkg}/${filePath} not found in dcdn.json`);

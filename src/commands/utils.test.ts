@@ -68,7 +68,7 @@ describe('parsePackageInput', () => {
         });
     });
 
-    it('returns null for invalid input',async () => {
+    it('returns null for invalid input', async () => {
         expect(await parsePackageInputAsync('@@@@@yes@@@@')).toBeNull();
     });
 });

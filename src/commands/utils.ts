@@ -26,11 +26,14 @@ export async function parsePackageInputAsync(input: string) {
 
     let filePath = match.groups.filePath;
     if (!filePath) {
-        const manifest = await pacote.manifest(pkgWithVer, {fullMetadata: true });
-        if (manifest.main)
-            filePath = manifest.main;
+        const manifest = await pacote.manifest(pkgWithVer, {
+            fullMetadata: true,
+        });
+        if (manifest.main) filePath = manifest.main;
         else {
-            console.error('File path was not provided and could not determine default file from manifest. Use: package[@version][/path/to/file]');
+            console.error(
+                'File path was not provided and could not determine default file from manifest. Use: package[@version][/path/to/file]',
+            );
             process.exit(1);
         }
     }
@@ -93,12 +96,12 @@ export async function copyFromPackageToOutput(
     const src = join('node_modules', pkg, filePath);
     const destFile = join(config.output, pkg, filePath);
 
-        if (!existsSync(src)) {
-            console.error(`Missing file: ${src}`);
-            process.exit(1);
-        }
-        await mkdir(dirname(destFile), { recursive: true });
-        await copyFile(src, destFile);
+    if (!existsSync(src)) {
+        console.error(`Missing file: ${src}`);
+        process.exit(1);
+    }
+    await mkdir(dirname(destFile), { recursive: true });
+    await copyFile(src, destFile);
 
     console.log(`Copied ${src} → ${destFile}`);
 }

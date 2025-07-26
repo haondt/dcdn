@@ -6,7 +6,6 @@ import {
     writeConfig,
 } from './utils';
 
-
 export async function add(args: string[]) {
     const config = await readConfig();
 
@@ -16,7 +15,6 @@ export async function add(args: string[]) {
         process.exit(1);
     }
     const { pkg, filePath, pkgWithVer } = await parsePackageInputAsync(input);
-
 
     if (!config.npm[pkg]) {
         runBun(['add', pkgWithVer]);
