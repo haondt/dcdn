@@ -11,6 +11,7 @@ const cmd = args[0];
 
 switch (cmd) {
     case 'init':
+    case 'i':
         await init(args.slice(1));
         break;
     case 'add':
