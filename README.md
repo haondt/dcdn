@@ -50,9 +50,9 @@ bun add -g https://gitlab.com/haondt/dcdn.git
 
 | Command   | Alias | Description                                                                |
 | :-------- | :---- | :------------------------------------------------------------------------- |
-| `init`    | `i`   | Initializes a new `dcdn.json` configuration file.                          |
+| `init`    |       | Initializes a new `dcdn.json` configuration file.                          |
 | `add`     |       | Adds a new package and copies the specified file to your output directory. |
-| `install` |       | Installs all packages listed in `dcdn.json` and copies the files.          |
+| `install` | `i`   | Installs all packages listed in `dcdn.json` and copies the files.          |
 | `remove`  |       | Removes a package or a specific file from your project.                    |
 | `update`  |       | Updates all packages or a specific package to the latest version.          |
 
