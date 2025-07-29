@@ -9,27 +9,40 @@ import {
 export async function add(args: string[]) {
     const config = await readConfig();
 
-    const input = args[0];
-    if (!input) {
-        console.error('Usage: dcdn add <package>@<version>/<path/to/file>');
+    if (args.length === 0) {
+        console.error('Usage: dcdn add <package>@<version>/<path/to/file> [<package>@<version>/<path/to/file> ...]');
         process.exit(1);
     }
-    const { pkg, filePath, pkgWithVer } = await parsePackageInputAsync(input);
 
-    if (!config.npm[pkg]) {
-        runBun(['add', pkgWithVer]);
+    const packagesToInstall = new Set<string>();
+    const filesToAdd: Array<{ pkg: string; filePath: string; input: string }> = [];
+
+    for (const input of args) {
+        const { pkg, filePath, pkgWithVer } = await parsePackageInputAsync(input);
+        
+        if (!config.npm[pkg]) {
+            packagesToInstall.add(pkgWithVer);
+        }
+        
+        filesToAdd.push({ pkg, filePath, input });
     }
 
-    await copyFromPackageToOutput(config, pkg, filePath);
-
-    if (!config.npm[pkg]) {
-        config.npm[pkg] = [];
+    if (packagesToInstall.size > 0) {
+        runBun(['add', ...Array.from(packagesToInstall)]);
     }
-    if (!config.npm[pkg].includes(filePath)) {
-        config.npm[pkg].push(filePath);
+
+    for (const { pkg, filePath } of filesToAdd) {
+        await copyFromPackageToOutput(config, pkg, filePath);
+
+        if (!config.npm[pkg]) {
+            config.npm[pkg] = [];
+        }
+        if (!config.npm[pkg].includes(filePath)) {
+            config.npm[pkg].push(filePath);
+        }
     }
 
     await writeConfig(config);
 
-    console.log(`Updated dcdn.json with ${input}`);
+    console.log(`Updated dcdn.json with ${args.length} file(s): ${args.join(', ')}`);
 }
