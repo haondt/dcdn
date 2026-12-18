@@ -88,6 +88,37 @@ export function writeConfig(config: DcdnConfig): Promise<void> {
     return writeFile('dcdn.json', JSON.stringify(config, null, 2));
 }
 
+export function isGlob(filePath: string): boolean {
+    return /[*?[\]{}]/.test(filePath);
+}
+
+/**
+ * Expands a glob against an installed package, returning sorted package-relative
+ * file paths. Non-glob paths are returned as-is.
+ */
+export async function expandPackageGlob(
+    pkg: string,
+    filePath: string,
+    modulesDir = 'node_modules',
+): Promise<string[]> {
+    if (!isGlob(filePath)) return [filePath];
+
+    const matches: string[] = [];
+    const glob = new Bun.Glob(filePath);
+    for await (const match of glob.scan({
+        cwd: join(modulesDir, pkg),
+        onlyFiles: true,
+    })) {
+        matches.push(match);
+    }
+
+    if (matches.length === 0) {
+        console.error(`No files in ${pkg} match: ${filePath}`);
+        process.exit(1);
+    }
+    return matches.sort();
+}
+
 export async function copyFromPackageToOutput(
     config: DcdnConfig,
     pkg: string,

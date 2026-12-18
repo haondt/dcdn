@@ -80,7 +80,16 @@ dcdn add bulma/css/bulma.min.css
 
 # Add a specific version of Font Awesome's CSS
 dcdn add @fontawesome/fontawesome-free@6.4.2/css/all.min.css
+
+# Add several files at once
+dcdn add bulma/css/bulma.min.css bulma/css/bulma.css
+
+# Add every file matching a glob
+dcdn add 'bulma/sass/base/*.scss'
+dcdn add '@fortawesome/fontawesome-free/webfonts/**/*.woff2'
 ```
+
+**Globs:** the path portion may be a glob (`*`, `**`, `?`, `[...]`, `{a,b}`). Always quote it, otherwise your shell tries to expand it first. The glob is expanded once, when you run `add`, and the individual matching files are what get saved to `dcdn.json`. Re-running `install` or `update` will therefore not pick up new files that match the glob; re-run `add` for that. Dotfiles (and files inside dot-directories) are not matched by globs; add them by their exact path. A glob that matches nothing is an error.
 
 ### `dcdn install`
 
