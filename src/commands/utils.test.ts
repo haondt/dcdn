@@ -2,7 +2,7 @@ import { describe, it, expect } from 'bun:test';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { parsePackageInputAsync, expandPackageGlob, isGlob } from './utils';
+import { parsePackageInputAsync, expandPackageGlob, isGlob, matchStoredFiles } from './utils';
 
 describe('parsePackageInput', () => {
     it('parses scoped package with version', async () => {
@@ -104,5 +104,29 @@ describe('expandPackageGlob', () => {
         expect(await expandPackageGlob('pkg', 'css/**/*.css', modules)).toEqual(
             ['css/a.css', 'css/b.css', 'css/sub/c.css'],
         );
+    });
+});
+
+describe('matchStoredFiles', () => {
+    const files = ['css/a.css', 'css/b.css', 'css/sub/c.css', 'js/a.js'];
+
+    it('matches exact paths', () => {
+        expect(matchStoredFiles(files, 'js/a.js')).toEqual(['js/a.js']);
+    });
+
+    it('matches globs against stored files', () => {
+        expect(matchStoredFiles(files, 'css/*.css')).toEqual([
+            'css/a.css',
+            'css/b.css',
+        ]);
+        expect(matchStoredFiles(files, 'css/**/*.css')).toEqual([
+            'css/a.css',
+            'css/b.css',
+            'css/sub/c.css',
+        ]);
+    });
+
+    it('returns nothing when there is no match', () => {
+        expect(matchStoredFiles(files, 'css/*.map')).toEqual([]);
     });
 });

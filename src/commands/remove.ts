@@ -6,6 +6,7 @@ import { join, dirname } from 'path';
 import {
     copyFromPackageToOutput,
     ensureOutputDirExists,
+    matchStoredFiles,
     parsePackageInputAsync,
     readConfig,
     recreateOutputDir,
@@ -24,12 +25,13 @@ export async function remove(args: string[]) {
     const { pkg, version, filePath, pkgWithVer } =
         await parsePackageInputAsync(input);
 
-    if (!config.npm[pkg] || !config.npm[pkg].includes(filePath)) {
+    const matched = matchStoredFiles(config.npm[pkg] ?? [], filePath);
+    if (matched.length === 0) {
         console.error(`${pkg}/${filePath} not found in dcdn.json`);
         process.exit(1);
     }
 
-    config.npm[pkg] = config.npm[pkg].filter((f: string) => f !== filePath);
+    config.npm[pkg] = config.npm[pkg]!.filter((f: string) => !matched.includes(f));
 
     if (config.npm[pkg].length === 0) {
         delete config.npm[pkg];
@@ -46,5 +48,5 @@ export async function remove(args: string[]) {
 
     await writeConfig(config);
 
-    console.log(`Removed ${input}`);
+    console.log(`Removed ${matched.length} file(s): ${matched.join(', ')}`);
 }

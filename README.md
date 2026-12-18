@@ -105,7 +105,12 @@ Removes a specific file from a package. If it's the last file from that package,
 
 ```sh
 dcdn remove <package>[@<version>][/<path/to/file>]
+
+# Remove every stored file matching a glob (quote it)
+dcdn remove 'bulma/sass/base/*.scss'
 ```
+
+Globs are matched against the files already listed for that package in `dcdn.json`. If nothing matches, it's an error.
 
 ### `dcdn update`
 

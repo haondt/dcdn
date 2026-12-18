@@ -34,3 +34,19 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .DS_Store
 
 test
+
+# git-ignore: claude-sandbox - placeholder files created by the claude sandbox
+/.claude/
+
+# git-ignore: claude-sandbox-conditional
+/.bash_profile
+/.bashrc
+/.gitconfig
+/.gitmodules
+/.idea
+/.mcp.json
+/.profile
+/.ripgreprc
+/.vscode
+/.zprofile
+/.zshrc

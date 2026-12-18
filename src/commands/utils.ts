@@ -119,6 +119,16 @@ export async function expandPackageGlob(
     return matches.sort();
 }
 
+/**
+ * Returns the entries of `files` matched by `pattern`. A non-glob pattern is
+ * an exact match. Used to resolve `remove` against files stored in dcdn.json.
+ */
+export function matchStoredFiles(files: string[], pattern: string): string[] {
+    if (!isGlob(pattern)) return files.filter((f) => f === pattern);
+    const glob = new Bun.Glob(pattern);
+    return files.filter((f) => glob.match(f));
+}
+
 export async function copyFromPackageToOutput(
     config: DcdnConfig,
     pkg: string,
